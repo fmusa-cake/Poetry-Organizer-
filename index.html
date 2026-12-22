@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title> My Poetry Archieve</title>
+        <link rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Poetry Archieve</h1>
+                <p>Organize drafts, finsihed pieces, and imported text poems.</p>
+            </header>
+            
+            <!-- Create a new poem -->
+             <section class="card">
+                <h2>Add a Poem</h2>
+                <form id="poem-form">
+                    <input type="text" id="poem-title" placeholder="Poem Title" required/>
+                    <input type="text" id="poem-tag" placeholder="Theme / Mood (e.g., Love, Stress, New experience)"/>
+                    <select id="poem-status">
+                        <option value="Draft">Draft</option>
+                        <option value="Finished">Finished</option>
+                    </select>
+                    <textarea id="poem-body" rows="6" placeholder="Write or paste your poem here..." required></textarea>
+                    <button type="submit" id="import-btn">Save Poem</button>
+                </form>
+             </section>
+
+             <!-- Bulk import texting poetry -->
+              <section class="card">
+                <h2>Import Text Poems</h2>
+                <p class="hint">Upload a <code>.txt</code> file or paste multiple poems separated by <code>---</code> on its own line.</p>
+                <input type="file" id="file-input" accept=".txt"/>
+                <textarea id="import-text" rows="4" placeholder="Title&#10;Poem one line 1...&#10;---&#10;Title&#10;Poem two line 1..."></textarea>
+                <button type="button" id="import-btn">Import Poems</button>
+              </section>
+
+              <!-- Search & filter -->
+               <section class="controls">
+                <input type="text" id="search-input" placeholder="Search by title, text, or theme..."/>
+               </section>
+
+               <!-- Saved poems list -->
+               <section id="poem-list"></section>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
